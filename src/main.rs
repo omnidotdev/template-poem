@@ -10,6 +10,11 @@ struct QueryRoot;
 
 #[Object]
 impl QueryRoot {
+    #[allow(
+        clippy::unused_async,
+        clippy::unused_async_trait_impl,
+        reason = "async-graphql `#[Object]` resolvers must be async"
+    )]
     async fn hello(&self) -> Result<String> {
         Ok("World".to_string())
     }
