@@ -9,23 +9,12 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   release:
-    name: Handle release 🦋
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: oven-sh/setup-bun@v2
-        with:
-          # pin Bun so the toolchain does not drift with floating latest
-          bun-version-file: package.json
-      - name: Install dependencies
-        run: bun install
-      - name: Create release pull request
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          version: bun run version
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: omnidotdev/.github/.github/workflows/release.yml@master
+    secrets: inherit
+    with:
+      install-command: bun install
+      version-script: bun run version
+      publish-script: ""
 
   build:
     name: Build ${{ matrix.target }} 🔨
