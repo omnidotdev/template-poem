@@ -7,8 +7,15 @@ on:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   release:
+    # Runs in projects scaffolded from this template, not in the template repo
+    # itself: the template has no version of its own to release
+    if: ${{ !github.event.repository.is_template }}
     uses: omnidotdev/.github/.github/workflows/release.yml@master
     secrets: inherit
     with:
@@ -48,5 +55,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: {{binary-name}}-${{ matrix.target }}
+          name: "{{binary-name}}-${{ matrix.target }}"
           path: target/${{ matrix.target }}/release/{{binary-name}}
